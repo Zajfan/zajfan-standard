@@ -1,0 +1,7 @@
+-std=c++23
+-Iinclude
+-Wall
+-Wextra
+-Wpedantic
+-Wconversion
+-Wshadow

@@ -1,0 +1,21 @@
+{
+  "name": "zajfan-blueprint-typescript",
+  "version": "2.0.0",
+  "description": "Canonical TypeScript blueprint demonstrating the Zajfan Engineering Standard §6.4",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint":      "biome check src/",
+    "test":      "vitest run",
+    "test:ui":   "vitest --ui",
+    "ci":        "pnpm typecheck && pnpm lint && pnpm test"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "typescript":     "^5.5.0",
+    "vitest":         "^2.0.0"
+  }
+}

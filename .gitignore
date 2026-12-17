@@ -1,0 +1,67 @@
+# Prerequisites / OS
+.DS_Store
+Thumbs.db
+*.swp
+*~
+*.bak
+
+# Build directories & targets
+build/
+bin/
+obj/
+dist/
+target/
+out/
+
+# C / C++
+*.o
+*.obj
+*.so
+*.dylib
+*.a
+*.lib
+compile_commands.json
+.cache/
+
+# Rust
+Cargo.lock.bak
+
+# Node / TypeScript
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.turbo/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# IDE / Editor local configurations
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Sensitive / Local environments (strictly internal, zero cloud leakage)
+*.env
+*.env.local
+*.pem
+*.key
+*.cert
+*.log
+scratch/
+tmp/

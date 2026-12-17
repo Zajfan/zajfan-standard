@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    // §1  — Strict mode: the full suite, never partially overridden
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "useUnknownInCatchVariables": true,
+
+    // Output configuration
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+
+    // Type-only checking — bundler (Vite/esbuild) handles transpilation
+    "noEmit": true,
+    "isolatedModules": true,
+
+    // Path aliases — keep in sync with Vite/vitest alias config
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+
+    // Ergonomics
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true       // enforces `import type` for type-only imports
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,57 @@
+[package]
+name = "zajfan-blueprint"
+version = "2.0.0"
+edition = "2021"
+rust-version = "1.82"
+authors = ["Zajfan <zajferx@example.com>"]
+description = "Canonical Rust blueprint demonstrating the Zajfan Engineering Standard §12"
+license = "MIT OR Apache-2.0"
+
+# ---------------------------------------------------------------------------
+# §12.5  — thiserror v2 for typed, structured library errors
+# §12.13 — serde for the wire-type serialization boundary example
+# §12.3  — uuid for the TaskId newtype
+# ---------------------------------------------------------------------------
+[dependencies]
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+# §12.11 — proptest for property-based testing of math primitives and parsers
+proptest = "1"
+
+# ---------------------------------------------------------------------------
+# §12.8.3 — Release profile: LTO + single codegen unit for maximum optimization
+# ---------------------------------------------------------------------------
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
+
+# Keep full debug info available for profiling without sacrificing release perf.
+[profile.release-with-debug]
+inherits = "release"
+strip = false
+debug = true
+
+# ---------------------------------------------------------------------------
+# §12.7 — Workspace lint profile (shown here for a single-crate project;
+# in a workspace, move [lints] → [workspace.lints] in the root Cargo.toml).
+# ---------------------------------------------------------------------------
+[lints.rust]
+unsafe_code = "forbid"        # opt-out per-crate with #![allow(unsafe_code)]
+missing_docs = "warn"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+clone_on_ref_ptr = "deny"
+large_stack_frames = "warn"
+large_futures = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
